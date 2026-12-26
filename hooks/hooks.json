@@ -1,0 +1,127 @@
+{
+  "description": "deckmate: record each session's state for the board",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DECK_STATE_DIR=\"$HOME/Library/Application Support/strivn.deckmate/state\" \"${CLAUDE_PLUGIN_ROOT}/hooks/deckmate-claude-hooks.sh\" working",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DECK_STATE_DIR=\"$HOME/Library/Application Support/strivn.deckmate/state\" \"${CLAUDE_PLUGIN_ROOT}/hooks/deckmate-claude-hooks.sh\" working",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DECK_STATE_DIR=\"$HOME/Library/Application Support/strivn.deckmate/state\" \"${CLAUDE_PLUGIN_ROOT}/hooks/deckmate-claude-hooks.sh\" said",
+            "timeout": 5
+          }
+        ],
+        "matcher": "mcp__ccd_turn__wrap_up"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DECK_STATE_DIR=\"$HOME/Library/Application Support/strivn.deckmate/state\" \"${CLAUDE_PLUGIN_ROOT}/hooks/deckmate-claude-hooks.sh\" working",
+            "timeout": 5
+          }
+        ],
+        "matcher": "AskUserQuestion"
+      }
+    ],
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DECK_STATE_DIR=\"$HOME/Library/Application Support/strivn.deckmate/state\" \"${CLAUDE_PLUGIN_ROOT}/hooks/deckmate-claude-hooks.sh\" resume",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DECK_STATE_DIR=\"$HOME/Library/Application Support/strivn.deckmate/state\" \"${CLAUDE_PLUGIN_ROOT}/hooks/deckmate-claude-hooks.sh\" attention done",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DECK_STATE_DIR=\"$HOME/Library/Application Support/strivn.deckmate/state\" \"${CLAUDE_PLUGIN_ROOT}/hooks/deckmate-claude-hooks.sh\" leave",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DECK_STATE_DIR=\"$HOME/Library/Application Support/strivn.deckmate/state\" \"${CLAUDE_PLUGIN_ROOT}/hooks/deckmate-claude-hooks.sh\" attention error",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DECK_STATE_DIR=\"$HOME/Library/Application Support/strivn.deckmate/state\" \"${CLAUDE_PLUGIN_ROOT}/hooks/deckmate-claude-hooks.sh\" attention permission",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DECK_STATE_DIR=\"$HOME/Library/Application Support/strivn.deckmate/state\" \"${CLAUDE_PLUGIN_ROOT}/hooks/deckmate-claude-hooks.sh\" attention permission",
+            "timeout": 5
+          }
+        ],
+        "matcher": "permission_prompt"
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DECK_STATE_DIR=\"$HOME/Library/Application Support/strivn.deckmate/state\" \"${CLAUDE_PLUGIN_ROOT}/hooks/deckmate-claude-hooks.sh\" end",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

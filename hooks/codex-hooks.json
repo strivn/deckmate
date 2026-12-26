@@ -1,0 +1,112 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$HOME/.local/share/deckmate/.venv/bin/python\" ] && [ -f \"$PLUGIN_ROOT/hooks/codex.py\" ] || exit 0; exec \"$HOME/.local/share/deckmate/.venv/bin/python\" -I \"$PLUGIN_ROOT/hooks/codex.py\"",
+            "timeout": 3,
+            "statusMessage": "Deckmate: SessionStart"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$HOME/.local/share/deckmate/.venv/bin/python\" ] && [ -f \"$PLUGIN_ROOT/hooks/codex.py\" ] || exit 0; exec \"$HOME/.local/share/deckmate/.venv/bin/python\" -I \"$PLUGIN_ROOT/hooks/codex.py\"",
+            "timeout": 3,
+            "statusMessage": "Deckmate: UserPromptSubmit"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$HOME/.local/share/deckmate/.venv/bin/python\" ] && [ -f \"$PLUGIN_ROOT/hooks/codex.py\" ] || exit 0; exec \"$HOME/.local/share/deckmate/.venv/bin/python\" -I \"$PLUGIN_ROOT/hooks/codex.py\"",
+            "timeout": 3,
+            "statusMessage": "Deckmate: PreToolUse"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$HOME/.local/share/deckmate/.venv/bin/python\" ] && [ -f \"$PLUGIN_ROOT/hooks/codex.py\" ] || exit 0; exec \"$HOME/.local/share/deckmate/.venv/bin/python\" -I \"$PLUGIN_ROOT/hooks/codex.py\"",
+            "timeout": 3,
+            "statusMessage": "Deckmate: PostToolUse"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$HOME/.local/share/deckmate/.venv/bin/python\" ] && [ -f \"$PLUGIN_ROOT/hooks/codex.py\" ] || exit 0; exec \"$HOME/.local/share/deckmate/.venv/bin/python\" -I \"$PLUGIN_ROOT/hooks/codex.py\"",
+            "timeout": 3,
+            "statusMessage": "Deckmate: PermissionRequest"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$HOME/.local/share/deckmate/.venv/bin/python\" ] && [ -f \"$PLUGIN_ROOT/hooks/codex.py\" ] || exit 0; exec \"$HOME/.local/share/deckmate/.venv/bin/python\" -I \"$PLUGIN_ROOT/hooks/codex.py\"",
+            "timeout": 3,
+            "statusMessage": "Deckmate: Stop"
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$HOME/.local/share/deckmate/.venv/bin/python\" ] && [ -f \"$PLUGIN_ROOT/hooks/codex.py\" ] || exit 0; exec \"$HOME/.local/share/deckmate/.venv/bin/python\" -I \"$PLUGIN_ROOT/hooks/codex.py\"",
+            "timeout": 3,
+            "statusMessage": "Deckmate: Interrupt"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$HOME/.local/share/deckmate/.venv/bin/python\" ] && [ -f \"$PLUGIN_ROOT/hooks/codex.py\" ] || exit 0; exec \"$HOME/.local/share/deckmate/.venv/bin/python\" -I \"$PLUGIN_ROOT/hooks/codex.py\"",
+            "timeout": 3,
+            "statusMessage": "Deckmate: SubagentStop"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$HOME/.local/share/deckmate/.venv/bin/python\" ] && [ -f \"$PLUGIN_ROOT/hooks/codex.py\" ] || exit 0; exec \"$HOME/.local/share/deckmate/.venv/bin/python\" -I \"$PLUGIN_ROOT/hooks/codex.py\"",
+            "timeout": 3,
+            "statusMessage": "Deckmate: SessionEnd"
+          }
+        ]
+      }
+    ]
+  }
+}

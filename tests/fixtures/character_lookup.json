@@ -1,0 +1,136 @@
+{
+  "about": "Character lookup cases the front-ends must resolve alike: dock/Tests/DockCoreTests/Characters/UserCharacterTests.swift. The bundled side is the real shared/style.json and assets/. user_style is the user's style.json: an object, raw text, or null for no file. user_frames names the characters with a frames folder in the user's characters folder. from is where that character's frames folder resolves: user or bundled.",
+  "cases": [
+    {
+      "name": "no user folder",
+      "user_style": null,
+      "user_frames": [],
+      "warns": false,
+      "expect": {
+        "claude": {"character": "Kit", "working": "Kit-working", "from": "bundled"},
+        "codex": {"character": "Miso", "working": "Miso-working", "from": "bundled"}
+      }
+    },
+    {
+      "name": "Bramble for Claude Code",
+      "user_style": {
+        "characters": {"claude": "Bramble"},
+        "poses": {"Bramble": {"working": "Bramble-working", "planning": "Bramble-working", "question": "Bramble-ask", "permission": "Bramble-ask", "plan-question": "Bramble-ask", "plan-permission": "Bramble-ask", "done": "Bramble-idle", "error": "Bramble-ask", "idle": "Bramble-idle"}}
+      },
+      "user_frames": ["Bramble"],
+      "warns": false,
+      "expect": {
+        "claude": {"character": "Bramble", "working": "Bramble-working", "from": "user"},
+        "codex": {"character": "Miso", "working": "Miso-working", "from": "bundled"}
+      }
+    },
+    {
+      "name": "user frames for a bundled name",
+      "user_style": null,
+      "user_frames": ["Miso"],
+      "warns": false,
+      "expect": {
+        "claude": {"character": "Kit", "working": "Kit-working", "from": "bundled"},
+        "codex": {"character": "Miso", "working": "Miso-working", "from": "user"}
+      }
+    },
+    {
+      "name": "user poses for a bundled name",
+      "user_style": {
+        "poses": {"Kit": {"working": "Kit-idle", "planning": "Kit-planning", "question": "Kit-question", "permission": "Kit-approval", "plan-question": "Kit-plan-question", "plan-permission": "Kit-plan-approval", "done": "Kit-idle", "error": "Kit-permission", "idle": "Kit-idle"}}
+      },
+      "user_frames": [],
+      "warns": false,
+      "expect": {
+        "claude": {"character": "Kit", "working": "Kit-idle", "from": "bundled"},
+        "codex": {"character": "Miso", "working": "Miso-working", "from": "bundled"}
+      }
+    },
+    {
+      "name": "Bramble chosen with no frames anywhere",
+      "user_style": {
+        "characters": {"claude": "Bramble"},
+        "poses": {"Bramble": {"working": "Bramble-working", "planning": "Bramble-working", "question": "Bramble-ask", "permission": "Bramble-ask", "plan-question": "Bramble-ask", "plan-permission": "Bramble-ask", "done": "Bramble-idle", "error": "Bramble-ask", "idle": "Bramble-idle"}}
+      },
+      "user_frames": [],
+      "warns": false,
+      "expect": {
+        "claude": {"character": "Bramble", "working": "Bramble-working", "from": "bundled"},
+        "codex": {"character": "Miso", "working": "Miso-working", "from": "bundled"}
+      }
+    },
+    {
+      "name": "style file is not JSON",
+      "user_style": "{not json",
+      "user_frames": ["Bramble"],
+      "warns": true,
+      "expect": {
+        "claude": {"character": "Kit", "working": "Kit-working", "from": "bundled"},
+        "codex": {"character": "Miso", "working": "Miso-working", "from": "bundled"}
+      }
+    },
+    {
+      "name": "style file is a JSON array",
+      "user_style": "[]",
+      "user_frames": [],
+      "warns": true,
+      "expect": {
+        "claude": {"character": "Kit", "working": "Kit-working", "from": "bundled"},
+        "codex": {"character": "Miso", "working": "Miso-working", "from": "bundled"}
+      }
+    },
+    {
+      "name": "Bramble chosen without poses",
+      "user_style": {"characters": {"claude": "Bramble"}},
+      "user_frames": ["Bramble"],
+      "warns": true,
+      "expect": {
+        "claude": {"character": "Kit", "working": "Kit-working", "from": "bundled"},
+        "codex": {"character": "Miso", "working": "Miso-working", "from": "bundled"}
+      }
+    },
+    {
+      "name": "Bramble missing a status",
+      "user_style": {
+        "characters": {"claude": "Bramble"},
+        "poses": {"Bramble": {"working": "Bramble-working"}}
+      },
+      "user_frames": ["Bramble"],
+      "warns": true,
+      "expect": {
+        "claude": {"character": "Kit", "working": "Kit-working", "from": "bundled"},
+        "codex": {"character": "Miso", "working": "Miso-working", "from": "bundled"}
+      }
+    },
+    {
+      "name": "characters is not an object",
+      "user_style": {"characters": "Bramble"},
+      "user_frames": [],
+      "warns": true,
+      "expect": {
+        "claude": {"character": "Kit", "working": "Kit-working", "from": "bundled"},
+        "codex": {"character": "Miso", "working": "Miso-working", "from": "bundled"}
+      }
+    },
+    {
+      "name": "character name is a number",
+      "user_style": {"characters": {"codex": 7}},
+      "user_frames": [],
+      "warns": true,
+      "expect": {
+        "claude": {"character": "Kit", "working": "Kit-working", "from": "bundled"},
+        "codex": {"character": "Miso", "working": "Miso-working", "from": "bundled"}
+      }
+    },
+    {
+      "name": "character name leaves the folder",
+      "user_style": {"characters": {"codex": "../Kit"}},
+      "user_frames": [],
+      "warns": true,
+      "expect": {
+        "claude": {"character": "Kit", "working": "Kit-working", "from": "bundled"},
+        "codex": {"character": "Miso", "working": "Miso-working", "from": "bundled"}
+      }
+    }
+  ]
+}

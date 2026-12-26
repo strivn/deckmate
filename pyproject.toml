@@ -1,0 +1,95 @@
+[project]
+name = "deckmate"
+version = "0.1.0"
+description = "A live board of your Claude Code and Codex sessions on macOS: a side dock and an optional Stream Deck Mini."
+readme = "README.md"
+license = "MIT AND LicenseRef-deckmate-characters"
+license-files = ["LICENSE", "assets/LICENSE"]
+authors = [{ name = "strivn" }]
+requires-python = ">=3.12"
+keywords = ["claude-code", "codex", "stream-deck", "macos", "ai-agents"]
+classifiers = [
+    "Environment :: MacOS X",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development",
+]
+dependencies = [
+    "streamdeck>=0.10.0", # device control (HID via system hidapi); import name `StreamDeck`
+    "pillow>=13.0.0", # key image rendering
+    "watchdog>=7.1.1", # filesystem events for event-driven session tracking
+]
+
+[project.urls]
+Homepage = "https://github.com/strivn/deckmate"
+Issues = "https://github.com/strivn/deckmate/issues"
+
+[project.scripts]
+deckmate = "deckmate.cli:main"
+deckmate-install = "deckmate.install.installer:main"
+deckmate-uninstall = "deckmate.install.installer:uninstall"
+deckmate-tracker = "deckmate.tracker.tracker:main"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.7",
+    "pytest>=9.2.0",
+    "pyrefly>=1.5.3",
+]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+# uv has no lock for build tools, so what hatchling needs is pinned here.
+[tool.uv]
+build-constraint-dependencies = [
+    "packaging==26.4",
+    "pathspec==1.1.1",
+    "pluggy==1.7.0",
+    "tomlkit==0.15.3",
+    "trove-classifiers==2026.9.21.13",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deckmate"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+# The skills carry their own tests and dependencies (skills/*/SKILL.md says how to run them).
+testpaths = ["tests"]
+# Reject unregistered markers, so a typo like @pytest.mark.parametrise fails.
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 99
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF"]
+
+# `strict` plus the checks `mypy --strict` has and that preset leaves off.
+[tool.pyrefly]
+python-interpreter-path = ".venv/bin/python"
+search-path = ["."]
+project-includes = ["src", "hooks", "scripts", "tests"]
+preset = "strict"
+
+[tool.pyrefly.errors]
+implicit-reexport = true
+incompatible-comparison = true
+no-any-return = true
+redundant-cast = true
+unannotated-return = true
+unknown-base-class = true
+untyped-function-decorator = true
+unused-ignore = true
+unused-type-ignore = true
+
+[[tool.pyrefly.sub-config]]
+matches = "tests/**"
+preset = "default"
+
+[tool.pyrefly.sub-config.errors]
+# The fake decks are SDK decks to the type checker only; running the tests instantiates them.
+bad-instantiation = false

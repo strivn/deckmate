@@ -1,0 +1,67 @@
+{
+  "statuses": [
+    "working",
+    "planning",
+    "question",
+    "permission",
+    "plan-question",
+    "plan-permission",
+    "done",
+    "error",
+    "idle"
+  ],
+  "characters": {
+    "claude": "Kit",
+    "codex": "Miso"
+  },
+  "poses": {
+    "Kit": {
+      "working": "Kit-working",
+      "planning": "Kit-planning",
+      "question": "Kit-question",
+      "permission": "Kit-approval",
+      "plan-question": "Kit-plan-question",
+      "plan-permission": "Kit-plan-approval",
+      "done": "Kit-idle",
+      "error": "Kit-idle",
+      "idle": "Kit-idle"
+    },
+    "Miso": {
+      "working": "Miso-working",
+      "planning": "Miso-planning",
+      "question": "Miso-question",
+      "permission": "Miso-approval",
+      "plan-question": "Miso-plan-question",
+      "plan-permission": "Miso-plan-approval",
+      "done": "Miso-idle",
+      "error": "Miso-idle",
+      "idle": "Miso-idle"
+    }
+  },
+  "colours": {
+    "deck": {
+      "working": "#378ADD",
+      "planning": "#FFFFFF",
+      "question": "#FF1414",
+      "permission": "#FF1414",
+      "plan-question": "#FF1414",
+      "plan-permission": "#FF1414",
+      "done": "#5A5A5A",
+      "error": "#BA7517",
+      "idle": "#5A5A5A"
+    },
+    "dock": {
+      "working": "#378ADD",
+      "planning": "#B4B2A9",
+      "question": "#FF1414",
+      "permission": "#FF1414",
+      "plan-question": "#FF1414",
+      "plan-permission": "#FF1414",
+      "done": "#888780",
+      "error": "#BA7517",
+      "idle": "#888780"
+    }
+  },
+  "marquee_gap": 12,
+  "dock_fps": 7
+}

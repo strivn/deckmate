@@ -1,0 +1,38 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# Local notes and tooling
+CLAUDE.md
+AGENTS.md
+.claude/
+.agents/*
+!.agents/plugins/
+
+# Local config and secrets
+.env
+.env.*
+
+# Local assets (generated/regenerated locally), except the loops deckmate reads and their license
+assets/*
+!assets/LICENSE
+!assets/Kit/
+assets/Kit/*
+!assets/Kit/frames/
+!assets/Miso/
+assets/Miso/*
+!assets/Miso/frames/
+
+# OS
+.DS_Store
+
+# Swift build output (side dock)
+dock/.build/
+dock/.swiftpm/
+
+# Dock benchmark results (scripts/bench_dock.py), kept locally
+bench/

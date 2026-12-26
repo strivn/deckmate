@@ -1,0 +1,12 @@
+{"hook_event_name":"SessionStart","permission_mode":"default","source":"startup","session_id":"chat-1","cwd":"/projects/example"}
+{"hook_event_name":"UserPromptSubmit","permission_mode":"default","session_id":"chat-1","cwd":"/projects/example"}
+{"hook_event_name":"PreToolUse","permission_mode":"default","tool_name":"Bash","tool_input":{"command":"touch made.txt"},"session_id":"chat-1","cwd":"/projects/example"}
+{"hook_event_name":"PostToolUse","permission_mode":"default","tool_name":"Bash","tool_input":{"command":"touch made.txt"},"session_id":"chat-1","cwd":"/projects/example"}
+{"hook_event_name":"PreToolUse","permission_mode":"default","tool_name":"Bash","tool_input":{"command":"touch made.txt"},"session_id":"chat-1","cwd":"/projects/example"}
+{"hook_event_name":"PermissionRequest","permission_mode":"default","tool_name":"Bash","tool_input":{"command":"touch made.txt","description":"The sandbox blocked touch made.txt. Allow it to run outside the sandbox?"},"session_id":"chat-1","cwd":"/projects/example"}
+{"hook_event_name":"PostToolUse","permission_mode":"default","tool_name":"Bash","tool_input":{"command":"touch made.txt"},"session_id":"chat-1","cwd":"/projects/example"}
+{"hook_event_name":"Stop","permission_mode":"default","session_id":"chat-1","cwd":"/projects/example"}
+{"hook_event_name":"UserPromptSubmit","permission_mode":"default","session_id":"chat-1","cwd":"/projects/example"}
+{"hook_event_name":"PreToolUse","permission_mode":"default","tool_name":"request_user_input","tool_input":{"questions":[{"header":"Drink","id":"drink_choice","question":"Tea or coffee?","options":[{"label":"Tea","description":"Choose tea."},{"label":"Coffee","description":"Choose coffee."}]}]},"session_id":"chat-1","cwd":"/projects/example"}
+{"hook_event_name":"Interrupt","permission_mode":"default","session_id":"chat-1","cwd":"/projects/example"}
+{"hook_event_name":"SessionEnd","session_id":"chat-1","cwd":"/projects/example"}

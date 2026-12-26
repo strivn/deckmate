@@ -1,0 +1,14 @@
+{
+  "name": "deckmate",
+  "description": "deckmate, a live board of your Claude Code and Codex sessions on macOS.",
+  "owner": {
+    "name": "strivn"
+  },
+  "plugins": [
+    {
+      "name": "deckmate",
+      "source": "./",
+      "description": "Live board of Claude Code and Codex sessions on macOS: a side dock, and the Stream Deck Mini if you have one."
+    }
+  ]
+}

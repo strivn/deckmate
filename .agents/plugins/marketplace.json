@@ -1,0 +1,20 @@
+{
+  "name": "deckmate",
+  "interface": {
+    "displayName": "deckmate"
+  },
+  "plugins": [
+    {
+      "name": "deckmate",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

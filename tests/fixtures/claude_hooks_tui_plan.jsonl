@@ -1,0 +1,31 @@
+{"hook_event_name":"UserPromptSubmit","permission_mode":"plan","session_id":"s1"}
+{"hook_event_name":"PreToolUse","permission_mode":"plan","tool_name":"AskUserQuestion","tool_input":{"questions":[{"question":"Tea or coffee?","header":"Drink","options":[{"label":"Tea","description":"Choose tea"},{"label":"Coffee","description":"Choose coffee"}],"multiSelect":false}]},"session_id":"s1"}
+{"hook_event_name":"PermissionRequest","permission_mode":"plan","tool_name":"AskUserQuestion","tool_input":{"questions":[{"question":"Tea or coffee?","header":"Drink","options":[{"label":"Tea","description":"Choose tea"},{"label":"Coffee","description":"Choose coffee"}],"multiSelect":false}]},"session_id":"s1"}
+{"hook_event_name":"Notification","notification_type":"permission_prompt","message":"Claude needs your permission","session_id":"s1"}
+{"hook_event_name":"PostToolUse","permission_mode":"plan","tool_name":"AskUserQuestion","tool_input":{"questions":[{"question":"Tea or coffee?","header":"Drink","options":[{"label":"Tea","description":"Choose tea"},{"label":"Coffee","description":"Choose coffee"}],"multiSelect":false}],"answers":{"Tea or coffee?":"Tea"},"annotations":{}},"session_id":"s1"}
+{"hook_event_name":"Stop","permission_mode":"plan","session_id":"s1"}
+{"hook_event_name":"UserPromptSubmit","permission_mode":"plan","session_id":"s1"}
+{"hook_event_name":"PreToolUse","permission_mode":"plan","tool_name":"Write","tool_input":{"file_path":"/x/work/hello.txt","content":"Create `hello.txt` in the working directory containing a single line, \"hello\".\n"},"session_id":"s1"}
+{"hook_event_name":"PostToolUse","permission_mode":"plan","tool_name":"Write","tool_input":{"file_path":"/x/work/hello.txt","content":"Create `hello.txt` in the working directory containing a single line, \"hello\".\n"},"session_id":"s1"}
+{"hook_event_name":"PreToolUse","permission_mode":"plan","tool_name":"ToolSearch","tool_input":{"query":"select:ExitPlanMode","max_results":1},"session_id":"s1"}
+{"hook_event_name":"PostToolUse","permission_mode":"plan","tool_name":"ToolSearch","tool_input":{"query":"select:ExitPlanMode","max_results":1},"session_id":"s1"}
+{"hook_event_name":"PreToolUse","permission_mode":"plan","tool_name":"ExitPlanMode","tool_input":{"plan":"Create `hello.txt` in the working directory containing a single line, \"hello\".\n","planFilePath":"/x/plans/plan.md"},"session_id":"s1"}
+{"hook_event_name":"PermissionRequest","permission_mode":"plan","tool_name":"ExitPlanMode","tool_input":{"plan":"Create `hello.txt` in the working directory containing a single line, \"hello\".\n","planFilePath":"/x/plans/plan.md"},"session_id":"s1"}
+{"hook_event_name":"Notification","notification_type":"permission_prompt","message":"Claude Code needs your approval for the plan","session_id":"s1"}
+{"hook_event_name":"PostToolUse","permission_mode":"default","tool_name":"ExitPlanMode","tool_input":{},"session_id":"s1"}
+{"hook_event_name":"PreToolUse","permission_mode":"default","tool_name":"Write","tool_input":{"file_path":"/x/work/hello.txt","content":"hello\n"},"session_id":"s1"}
+{"hook_event_name":"PermissionRequest","permission_mode":"default","tool_name":"Write","tool_input":{"file_path":"/x/work/hello.txt","content":"hello\n"},"session_id":"s1"}
+{"hook_event_name":"Notification","notification_type":"permission_prompt","message":"Claude needs your permission","session_id":"s1"}
+{"hook_event_name":"PostToolUse","permission_mode":"default","tool_name":"Write","tool_input":{"file_path":"/x/work/hello.txt","content":"hello\n"},"session_id":"s1"}
+{"hook_event_name":"Stop","permission_mode":"default","session_id":"s1"}
+{"hook_event_name":"Notification","notification_type":"idle_prompt","message":"Claude is waiting for your input","session_id":"s1"}
+{"hook_event_name":"UserPromptSubmit","permission_mode":"default","session_id":"s1"}
+{"hook_event_name":"PreToolUse","permission_mode":"default","tool_name":"AskUserQuestion","tool_input":{"questions":[{"question":"Cats or dogs?","header":"Pet","options":[{"label":"Cats","description":"Choose cats"},{"label":"Dogs","description":"Choose dogs"}],"multiSelect":false}]},"session_id":"s1"}
+{"hook_event_name":"PermissionRequest","permission_mode":"default","tool_name":"AskUserQuestion","tool_input":{"questions":[{"question":"Cats or dogs?","header":"Pet","options":[{"label":"Cats","description":"Choose cats"},{"label":"Dogs","description":"Choose dogs"}],"multiSelect":false}]},"session_id":"s1"}
+{"hook_event_name":"Notification","notification_type":"permission_prompt","message":"Claude needs your permission","session_id":"s1"}
+{"hook_event_name":"PostToolUse","permission_mode":"default","tool_name":"AskUserQuestion","tool_input":{"questions":[{"question":"Cats or dogs?","header":"Pet","options":[{"label":"Cats","description":"Choose cats"},{"label":"Dogs","description":"Choose dogs"}],"multiSelect":false}],"answers":{"Cats or dogs?":"Cats"},"annotations":{}},"session_id":"s1"}
+{"hook_event_name":"Stop","permission_mode":"default","session_id":"s1"}
+{"hook_event_name":"UserPromptSubmit","permission_mode":"auto","session_id":"s1"}
+{"hook_event_name":"PreToolUse","permission_mode":"auto","tool_name":"AskUserQuestion","tool_input":{"questions":[{"question":"Rain or sun?","header":"Weather","options":[{"label":"Rain","description":"Choose rain"},{"label":"Sun","description":"Choose sun"}],"multiSelect":false}]},"session_id":"s1"}
+{"hook_event_name":"PermissionRequest","permission_mode":"auto","tool_name":"AskUserQuestion","tool_input":{"questions":[{"question":"Rain or sun?","header":"Weather","options":[{"label":"Rain","description":"Choose rain"},{"label":"Sun","description":"Choose sun"}],"multiSelect":false}]},"session_id":"s1"}
+{"hook_event_name":"Notification","notification_type":"permission_prompt","message":"Claude needs your permission","session_id":"s1"}

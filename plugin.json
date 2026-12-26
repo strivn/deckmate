@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "deckmate",
+  "version": "0.1.0",
+  "description": "Live board of Claude Code and Codex sessions on macOS: a side dock, and the Stream Deck Mini if you have one.",
+  "author": {
+    "name": "strivn"
+  },
+  "homepage": "https://github.com/strivn/deckmate",
+  "repository": "https://github.com/strivn/deckmate",
+  "license": "MIT AND LicenseRef-deckmate-characters",
+  "keywords": [
+    "macos",
+    "dock",
+    "stream-deck",
+    "sessions",
+    "hooks"
+  ],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/codex-hooks.json"
+    }
+  }
+}

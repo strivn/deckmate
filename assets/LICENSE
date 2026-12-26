@@ -1,0 +1,17 @@
+Kit and Miso character artwork
+
+Copyright (c) 2026 strivn. All rights reserved.
+
+This covers the Kit and Miso characters: the frames under assets/Kit/ and
+assets/Miso/, the Kit and Miso artwork in the images under .github/readme/,
+and the characters' designs.
+
+You may use, copy and redistribute these files only as part of deckmate or of a
+modified version of deckmate, unmodified and together with this notice, to
+display its default characters and to show them in its documentation. You may
+not modify the characters or their designs, or use them in any other project,
+product, or medium.
+
+The rest of deckmate is MIT-licensed; see the LICENSE file at the repository
+root. To give deckmate your own characters, use the new-character skill that
+ships with deckmate.
