@@ -26,6 +26,9 @@ assets/Kit/*
 !assets/Miso/
 assets/Miso/*
 !assets/Miso/frames/
+!assets/MochaMochi/
+assets/MochaMochi/*
+!assets/MochaMochi/frames/
 
 # OS
 .DS_Store
